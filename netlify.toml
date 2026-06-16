@@ -1,5 +1,9 @@
 # Netlify configuration file for FR Wellness App (public folder root)
 
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
 # Redirect /level2 or /l2 cleanly to level2.html
 [[redirects]]
   from = "/level2"

@@ -295,11 +295,7 @@ function saveProfileAndGenerate() {
   // Transition to Loading Screen
   navigateToL2('screen-l2-loading');
   
-  if (l2_state.apiKey && l2_state.apiKey.trim() !== '') {
-    generatePlaybookWithAI();
-  } else {
-    simulateAIGeneration();
-  }
+  generatePlaybookWithAI();
 }
 
 function simulateAIGeneration() {
@@ -362,6 +358,31 @@ async function generatePlaybookWithAI() {
   const progressContainer = document.getElementById('l2-loading-progress-container');
   
   if (statusEl) statusEl.textContent = "Connecting to Brain Performance AI engine...";
+
+  // 1. Perform availability check
+  let useAI = false;
+  if (l2_state.apiKey && l2_state.apiKey.trim() !== '') {
+    useAI = true;
+  } else {
+    try {
+      const testRes = await fetch('/.netlify/functions/generatePlaybook', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ping: true })
+      });
+      if (testRes.status !== 404) {
+        useAI = true;
+      }
+    } catch (e) {
+      console.log("Netlify function check failed, falling back to local simulation.", e);
+    }
+  }
+
+  if (!useAI) {
+    console.log("No AI configuration available. Falling back to simulation.");
+    simulateAIGeneration();
+    return;
+  }
   
   const sections = [
     { code: "S01", name: "Brain Profile" },
@@ -394,31 +415,70 @@ async function generatePlaybookWithAI() {
     
     try {
       const systemPrompt = getSystemPromptForSection(sec.code);
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'x-api-key': l2_state.apiKey,
-          'anthropic-version': '2023-06-01',
-          'content-type': 'application/json',
-          'anthropic-dangerous-direct-post-to-browser': 'true'
-        },
-        body: JSON.stringify({
-          model: 'claude-3-5-sonnet-20241022',
-          max_tokens: 1500,
-          temperature: 0.4,
-          system: systemPrompt,
-          messages: [
-            { role: 'user', content: `Generate section ${sec.code} for the client.` }
-          ]
-        })
-      });
-      
-      if (!response.ok) {
-        throw new Error(`API error: ${response.statusText}`);
+      let text = null;
+      let apiSuccess = false;
+
+      // Try Serverless Function first
+      try {
+        const response = await fetch('/.netlify/functions/generatePlaybook', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            systemPrompt: systemPrompt,
+            sectionId: sec.code
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          if (data && data.content && data.content[0] && data.content[0].text) {
+            text = data.content[0].text;
+            apiSuccess = true;
+          }
+        } else {
+          console.warn(`Serverless function failed with status ${response.status}. Trying client-side fallback if key is set.`);
+        }
+      } catch (e) {
+        console.warn("Serverless function call threw error. Trying client-side fallback if key is set.", e);
       }
-      
-      const data = await response.json();
-      const text = data.content[0].text;
+
+      // Try client-side direct call if serverless failed and client API key is set
+      if (!apiSuccess && l2_state.apiKey && l2_state.apiKey.trim() !== '') {
+        const response = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: {
+            'x-api-key': l2_state.apiKey,
+            'anthropic-version': '2023-06-01',
+            'content-type': 'application/json',
+            'anthropic-dangerous-direct-post-to-browser': 'true'
+          },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-6',
+            max_tokens: 1500,
+            temperature: 0.4,
+            system: systemPrompt,
+            messages: [
+              { role: 'user', content: `Generate section ${sec.code} for the client.` }
+            ]
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          if (data && data.content && data.content[0] && data.content[0].text) {
+            text = data.content[0].text;
+            apiSuccess = true;
+          }
+        } else {
+          throw new Error(`Direct Anthropic API call failed: ${response.statusText}`);
+        }
+      }
+
+      if (!apiSuccess || !text) {
+        throw new Error("No successful AI generation response obtained.");
+      }
       
       generatedPlaybook.push({
         id: sec.code,
@@ -1303,6 +1363,28 @@ function renderPlaybookContent() {
   const container = document.getElementById('l2-playbook-content');
   const sec = l2_state.playbookSections[activeL2Tab];
   
+  let actionButtonsHtml = '';
+  if (sec.id === 'S06') {
+    actionButtonsHtml = `
+      <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col gap-2.5">
+        <button onclick="shareSupplementProtocolWithDoctor()" class="w-full py-3 bg-brandBlue-bg hover:bg-blue-100 text-brandBlue-text text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-sm border border-brandBlue-text/10">
+          <i class="ti ti-printer"></i> Share with Your Doctor (Print Physician PDF)
+        </button>
+        <button onclick="navigateToL2('screen-supplement-tracker')" class="w-full py-3 bg-navy text-white text-xs font-bold rounded-xl hover:bg-navy-hover transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+          <i class="ti ti-checkbox"></i> Track Daily in Supplement Tracker
+        </button>
+      </div>
+    `;
+  } else {
+    actionButtonsHtml = `
+      <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col gap-2.5">
+        <button onclick="exportL2PlaybookPDF()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-navy text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5 border border-surface-border">
+          <i class="ti ti-download"></i> Export Full Playbook PDF
+        </button>
+      </div>
+    `;
+  }
+
   container.innerHTML = `
     <div class="mb-6 flex items-center gap-3">
       <div class="w-10 h-10 rounded-xl bg-coral text-white flex items-center justify-center font-bold shadow-sm flex-shrink-0">${sec.id}</div>
@@ -1311,6 +1393,7 @@ function renderPlaybookContent() {
     <div class="prose prose-sm max-w-none text-grayText-primary">
       ${sec.html}
     </div>
+    ${actionButtonsHtml}
   `;
 }
 
@@ -2013,6 +2096,72 @@ function getActiveSupplements() {
   return list;
 }
 
+const COMPOUND_DETAILS = {
+  "Omega-3 EPA+DHA": {
+    dose: "2,000–3,000 mg EPA+DHA daily | Split AM/PM with meals",
+    target: "Posterior alpha power suppression (Z = -2.0 to -2.5 at O1/O2/P3/P4), Alpha rhythm coherence & stability",
+    mechanism: "DHA is a primary structural component of neuronal membrane phospholipids. Determines membrane fluidity, ion channel function, receptor sensitivity, and signal propagation velocity. EPA provides complementary anti-neuroinflammatory action.",
+    timing: "Split AM/PM with meals. (DHA PM, EPA split AM/PM).",
+    evidence: "Ritz et al. (2020) — 1,528 NCAA Division I athletes index; Richardson & Montgomery (2005) — improved attention in developmental disorders; Multiple RCTs confirm posterior alpha coherence enhancement."
+  },
+  "Magnesium L-Threonate": {
+    dose: "1–2g compound daily (delivering 144mg Mg) | Evening, before bed",
+    target: "Fragmented alpha rhythm (burst duration Z ≈ -3), Alpha stability, sleep architecture support (frontal delta normalization)",
+    mechanism: "Crosses the blood-brain barrier efficiently (unlike citrate, glycinate, oxide). Increases synaptic density and plasticity by acting on NMDA receptors (reducing excitotoxicity) and supporting GABA synthesis (which directly correlates with alpha rhythm generation).",
+    timing: "Evening, before bed. Evening dosing allows overnight GABA stabilization.",
+    evidence: "Slutsky et al. (2010) in Neuron — increased brain magnesium and cognitive performance; Liu et al. (2016) — cognitive improvement in older adults with MCI."
+  },
+  "L-Theanine": {
+    dose: "100–200mg, 1–2x daily | AM and/or pre-event",
+    target: "Posterior alpha suppression (direct alpha-enhancing at occipital and frontal sites), Processing Lag reduction",
+    mechanism: "Crosses BBB, modulates GABA, glutamate, NMDA, AMPA receptors. Increases serotonin, dopamine, and GABA simultaneously. Produces 'relaxed alertness' without sedation. Synergistic with caffeine.",
+    timing: "Morning (with tea/supplement) and/or pre-event or pre-session. Strategic AM/pre-high-stakes-event dosing.",
+    evidence: "Mason et al. (2012) — 200mg increased alpha at occipital and frontal sites; Kahathuduwa et al. (2017) — confirmed alpha increases and improved attention switching."
+  },
+  "Methylated B-Complex": {
+    dose: "1 complete methylated B-complex daily | Morning with breakfast",
+    target: "Frontal delta excess (FP1/F7 Z = +1.7 to +2.5), Neurotransmitter synthesis cofactor deficiency",
+    mechanism: "Cofactors for major neurotransmitter synthesis (B6 for GABA synthesis, dopamine, serotonin; B12/folate for methylation cycle/SAMe). Non-methylated forms may be ineffective for MTHFR gene variant carriers (40% of population).",
+    timing: "Morning with breakfast. Cofactors available for the day's cognitive demand.",
+    evidence: "Selhub (2002) — homocysteine and cognitive decline; Smith et al. (2010) — B12/B6/folate reduced brain atrophy in MCI; Larsson et al. (2012) — improved cognitive performance."
+  },
+  "Vitamin D3 + K2": {
+    dose: "2,000–4,000 IU D3 daily + 100–200mcg K2 | Morning with fat-containing meal",
+    target: "General posterior alpha power, serotonin synthesis pathway (tryptophan hydroxylase 2 expression), frontal delta normalization",
+    mechanism: "Vitamin D regulates expression of tryptophan hydroxylase 2 (rate-limiting enzyme for serotonin synthesis in brain). Serotonin insufficiency correlates with elevated frontal delta and suppressed alpha. K2 MK-7 directs calcium to bone rather than soft tissue.",
+    timing: "Morning with fat-containing meal (fat-soluble). Morning aligns with circadian cortisol peak.",
+    evidence: "Holick (2007) — latitude-based deficiency; Patrick & Ames (2015) — conversion of tryptophan to serotonin; Seasonal variation in alpha power correlates with seasonal D levels."
+  },
+  "Phosphatidylserine (PS)": {
+    dose: "100–300mg daily | With lunch or mid-day meal",
+    target: "Cognitive endurance under sustained load (Sustain Zone), Cortisol response attenuation, Frontal delta reduction",
+    mechanism: "Phospholipid concentrated in neuronal cell membranes. Supports membrane integrity and acetylcholine release (attention neurotransmitter) and attenuates cortisol response (stress hormone that suppresses alpha and elevates delta).",
+    timing: "With lunch or mid-day meal. Midday timing targets the Sprint-to-Sustain transition.",
+    evidence: "Benton et al. (2001) — improved memory accuracy/mood; Kingsley et al. (2006) — exercise stress response; FDA qualified health claim for dementia and cognitive dysfunction risk reduction."
+  },
+  "Lion's Mane": {
+    dose: "500–1,000mg/day | Morning or midday",
+    target: "Elevated TBI Severity Index (>4.0)",
+    mechanism: "Stimulates Nerve Growth Factor (NGF) synthesis — supports neural repair, myelination, and neurite outgrowth in TBI-affected circuits.",
+    timing: "Morning or midday with food.",
+    evidence: "Mori et al. (2009) — double-blind placebo-controlled study showing significant cognitive improvement in mild cognitive impairment."
+  },
+  "Coenzyme Q10": {
+    dose: "200–400mg/day (Ubiquinol) | Morning with meals",
+    target: "Elevated TBI Severity Index (>4.0)",
+    mechanism: "Mitochondrial energy support for neural repair. TBI impairs mitochondrial function, and Ubiquinol restores bioenergetic capacity in affected neurons.",
+    timing: "Morning with fat-containing meals for enhanced absorption.",
+    evidence: "Clinical studies on TBI-induced mitochondrial dysfunction and recovery with ubiquinol supplementation."
+  },
+  "Ashwagandha (KSM-66)": {
+    dose: "300–600mg/day | Midday or evening",
+    target: "Elevated Beta (Z > +2.0) / Hypervigilance / Cortisol excess",
+    mechanism: "Adaptogen that modulates HPA axis activity, attenuates stress-induced cortisol secretion, and supports GABAergic calming activity.",
+    timing: "Midday or evening, especially when hypervigilance degrades recovery.",
+    evidence: "Chandrasekhar et al. (2012) — RCT showing significant reduction in stress, anxiety, and cortisol levels; Salve et al. (2019) — confirmed cortisol attenuation."
+  }
+};
+
 function renderSupplementTracker() {
   const dateInput = document.getElementById('tracker-date');
   if (dateInput && !dateInput.value) {
@@ -2050,15 +2199,44 @@ function renderSupplementTracker() {
     checklistContainer.innerHTML = activeSupps.map(supp => {
       const logged = logs[supp] ? logs[supp].taken : false;
       const loggedTime = logs[supp] && logs[supp].time ? logs[supp].time : '';
+      const details = COMPOUND_DETAILS[supp] || { dose: 'N/A', target: 'N/A', mechanism: 'N/A', timing: 'N/A', evidence: 'N/A' };
       return `
-        <div class="flex items-center justify-between p-3.5 bg-slate-50 border border-surface-border rounded-xl">
-          <div class="flex items-center gap-3">
-            <input type="checkbox" id="chk-supp-${supp.replace(/\s+/g, '-')}" ${logged ? 'checked' : ''} class="w-5 h-5 border-surface-border rounded text-navy focus:ring-navy">
-            <div>
-              <span class="text-sm font-semibold text-navy block font-sans">${supp}</span>
-              ${loggedTime ? `<span class="text-[9px] text-grayText-secondary">Logged at ${loggedTime}</span>` : ''}
+        <div class="p-3.5 bg-slate-50 border border-surface-border rounded-xl space-y-2.5 transition-all duration-200 hover:border-slate-300">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" id="chk-supp-${supp.replace(/\s+/g, '-')}" ${logged ? 'checked' : ''} class="w-5 h-5 border-surface-border rounded text-navy focus:ring-navy cursor-pointer">
+              <div>
+                <span class="text-sm font-semibold text-navy block font-sans">${supp}</span>
+                ${loggedTime ? `<span class="text-[9px] text-brandGreen-text font-semibold">Logged at ${loggedTime}</span>` : ''}
+              </div>
             </div>
+            <span class="text-[10px] text-grayText-secondary font-mono">${details.dose.split('|')[0].trim()}</span>
           </div>
+          
+          <details class="text-[11px] text-grayText-secondary border-t border-slate-100 pt-2 group cursor-pointer">
+            <summary class="list-none flex items-center justify-between text-[10px] font-bold text-navy uppercase select-none outline-none">
+              <span class="flex items-center gap-1"><i class="ti ti-info-circle text-brandBlue-text"></i> Science & Rationale</span>
+              <i class="ti ti-chevron-down group-open:rotate-180 transition-transform text-navy text-xs"></i>
+            </summary>
+            <div class="mt-2.5 space-y-2 leading-relaxed pl-1">
+              <div>
+                <strong class="text-navy text-[10px] uppercase block">Z-Score Target Address:</strong>
+                <span>${details.target}</span>
+              </div>
+              <div>
+                <strong class="text-navy text-[10px] uppercase block">Pharmacological Mechanism:</strong>
+                <span class="text-justify block">${details.mechanism}</span>
+              </div>
+              <div>
+                <strong class="text-navy text-[10px] uppercase block">Timing & Absorption Rationale:</strong>
+                <span>${details.timing}</span>
+              </div>
+              <div>
+                <strong class="text-navy text-[10px] uppercase block">Clinical & Research Evidence:</strong>
+                <span class="italic text-slate-500 block">${details.evidence}</span>
+              </div>
+            </div>
+          </details>
         </div>
       `;
     }).join('');
