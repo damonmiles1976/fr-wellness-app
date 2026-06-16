@@ -1888,6 +1888,8 @@ function navigateToL2(screenId) {
         telemetryContainer.classList.add('hidden');
       }
     }
+  } else if (screenId === 'screen-brainmap-explorer') {
+    switchExplorerTab('map');
   }
 }
 
@@ -2441,5 +2443,280 @@ function renderDynamicContextFields() {
         <input type="text" id="input-context2" placeholder="e.g. Retired Teacher" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text">
       </div>
     `;
+  }
+}
+
+// —— BRAIN MAP EXPLORER TAB CONTROL ——
+let currentExplorerTab = 'map';
+
+function switchExplorerTab(tabId) {
+  currentExplorerTab = tabId;
+  
+  // Update tab buttons styling
+  const tabs = ['map', 'swot', 'supplements', 'sleep'];
+  tabs.forEach(t => {
+    const btn = document.getElementById(`btn-tab-${t}`);
+    if (btn) {
+      if (t === tabId) {
+        btn.classList.add('bg-navy', 'text-white');
+        btn.classList.remove('text-grayText-secondary', 'hover:text-navy');
+      } else {
+        btn.classList.remove('bg-navy', 'text-white');
+        btn.classList.add('text-grayText-secondary', 'hover:text-navy');
+      }
+    }
+  });
+  
+  const contentEl = document.getElementById('explorer-tab-content');
+  if (!contentEl) return;
+  
+  const pop = l2_state.population || 'First Responder';
+  const strengthsLabel = getTerm('strengths', pop);
+  const weaknessesLabel = getTerm('weaknesses', pop);
+  const opportunitiesLabel = getTerm('opportunities', pop);
+  const threatsLabel = getTerm('threats', pop);
+
+  if (tabId === 'map') {
+    contentEl.innerHTML = `
+      <div class="space-y-4 font-sans bg-white p-4 border border-surface-border rounded-xl shadow-sm">
+        <h3 class="font-bold text-navy text-xs uppercase border-b pb-2">qEEG Topography (Damon Stewart, Case 1)</h3>
+        <div class="flex flex-col items-center py-2 bg-slate-50 rounded-xl">
+          <svg viewBox="0 0 100 100" class="w-36 h-36 mx-auto mb-3">
+            <circle cx="50" cy="50" r="42" stroke="#1B2A4A" stroke-width="1.5" fill="#FFFFFF" />
+            <path d="M 50 8 L 46 2 L 54 2 Z" fill="#1B2A4A" />
+            <path d="M 8 50 C 6 46, 6 54, 8 50" fill="none" stroke="#1B2A4A" stroke-width="1.5" />
+            <path d="M 92 50 C 94 46, 94 54, 92 50" fill="none" stroke="#1B2A4A" stroke-width="1.5" />
+            
+            <!-- FP1 (+2.1) - Frontal Delta slow wave excess -->
+            <circle cx="35" cy="22" r="3.5" fill="#EF4444" />
+            <text x="35" y="29" font-size="4.5" text-anchor="middle" font-weight="bold" fill="#1B2A4A">FP1 (+2.1)</text>
+
+            <!-- F7 (+1.8) - Frontal Delta slow wave excess -->
+            <circle cx="20" cy="35" r="3.5" fill="#F97316" />
+            <text x="20" y="42" font-size="4.5" text-anchor="middle" font-weight="bold" fill="#1B2A4A">F7 (+1.8)</text>
+
+            <!-- C3 (0.0) -->
+            <circle cx="32" cy="52" r="3.5" fill="#22C55E" />
+            <text x="32" y="59" font-size="4.5" text-anchor="middle" font-weight="bold" fill="#1B2A4A">C3 (0.0)</text>
+
+            <!-- C4 (0.0) -->
+            <circle cx="68" cy="52" r="3.5" fill="#22C55E" />
+            <text x="68" y="59" font-size="4.5" text-anchor="middle" font-weight="bold" fill="#1B2A4A">C4 (0.0)</text>
+
+            <!-- P3 (-2.0) - Posterior Alpha deficit -->
+            <circle cx="35" cy="72" r="3.5" fill="#3B82F6" />
+            <text x="35" y="79" font-size="4.5" text-anchor="middle" font-weight="bold" fill="#1B2A4A">P3 (-2.0)</text>
+
+            <!-- P4 (-2.0) - Posterior Alpha deficit -->
+            <circle cx="65" cy="72" r="3.5" fill="#3B82F6" />
+            <text x="65" y="79" font-size="4.5" text-anchor="middle" font-weight="bold" fill="#1B2A4A">P4 (-2.0)</text>
+
+            <!-- O1 (-2.2) - Posterior Alpha deficit -->
+            <circle cx="42" cy="85" r="3.5" fill="#1D4ED8" />
+            <text x="42" y="92" font-size="4.5" text-anchor="middle" font-weight="bold" fill="#1B2A4A">O1 (-2.2)</text>
+
+            <!-- O2 (-2.2) - Posterior Alpha deficit -->
+            <circle cx="58" cy="85" r="3.5" fill="#1D4ED8" />
+            <text x="58" y="92" font-size="4.5" text-anchor="middle" font-weight="bold" fill="#1B2A4A">O2 (-2.2)</text>
+          </svg>
+          <div class="flex gap-4 text-[9px] font-bold">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-blue-700 rounded-full inline-block"></span> Deficit (Z < -1.5)</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-green-500 rounded-full inline-block"></span> Normal</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-red-500 rounded-full inline-block"></span> Excess (Z > +1.5)</span>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="border-t pt-2.5">
+            <strong class="text-navy block font-semibold mb-0.5">Posterior Alpha Deficit (O1/O2 Z = -2.2)</strong>
+            <p class="text-[11px] text-grayText-secondary leading-relaxed font-sans">
+              Shows severe power suppression in parietal/occipital sites. The visual cortex fails to shift into restful alpha synchronization during eyes-closed rest, resulting in rapid cognitive fatigue and burnout.
+            </p>
+          </div>
+          <div class="border-t pt-2.5">
+            <strong class="text-navy block font-semibold mb-0.5">Frontal Delta Excess (FP1/F7 Z = +2.1)</strong>
+            <p class="text-[11px] text-grayText-secondary leading-relaxed font-sans">
+              Slow-wave sleep rhythms intrude on prefrontal centers during waking hours, causing cognitive brain fog, visual tracking fatigue, and decision-making bottlenecks.
+            </p>
+          </div>
+          <div class="border-t pt-2.5">
+            <strong class="text-navy block font-semibold mb-0.5">TBI Severity Index (5.92)</strong>
+            <p class="text-[11px] text-grayText-secondary leading-relaxed font-sans">
+              A composite metric reflecting past physical head impacts or micro-trauma loading. Elevated indexes (> 4.0) trigger immediate neuroprotective supplementation protocols.
+            </p>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (tabId === 'swot') {
+    contentEl.innerHTML = `
+      <div class="space-y-4 font-sans bg-white p-4 border border-surface-border rounded-xl shadow-sm">
+        <h3 class="font-bold text-navy text-xs uppercase border-b pb-2 mb-3">Neurological SWOT Analysis</h3>
+        <p class="text-[11px] text-grayText-secondary leading-relaxed mb-4 font-sans">
+          This analysis maps the qEEG Z-scores directly to daily cognitive operational profiles (translated using <strong>${pop}</strong> terminology):
+        </p>
+        
+        <div class="grid grid-cols-2 gap-3 text-[11px]">
+          <!-- Strengths -->
+          <div class="border border-green-200 bg-green-50/50 p-3 rounded-xl">
+            <strong class="text-brandGreen-text block font-bold mb-1 uppercase tracking-wide">${strengthsLabel} (S)</strong>
+            <ul class="list-disc pl-4 space-y-1 text-grayText-primary text-[10px] leading-relaxed font-sans">
+              <li>Frontal speed of 12-13 Hz APF.</li>
+              <li>Rapid early-shift logical modeling.</li>
+              <li>Sustained cognitive composure during brief task bursts.</li>
+            </ul>
+          </div>
+          
+          <!-- Weaknesses -->
+          <div class="border border-red-200 bg-red-50/50 p-3 rounded-xl">
+            <strong class="text-brandRed-text block font-bold mb-1 uppercase tracking-wide">${weaknessesLabel} (W)</strong>
+            <ul class="list-disc pl-4 space-y-1 text-grayText-primary text-[10px] leading-relaxed font-sans">
+              <li>Occipital Alpha Deficit (Z = -2.2).</li>
+              <li>Severe alpha burst fragmentation.</li>
+              <li>High visual fatigability over multi-hour demand.</li>
+            </ul>
+          </div>
+
+          <!-- Opportunities -->
+          <div class="border border-blue-200 bg-blue-50/50 p-3 rounded-xl">
+            <strong class="text-brandBlue-text block font-bold mb-1 uppercase tracking-wide">${opportunitiesLabel} (O)</strong>
+            <ul class="list-disc pl-4 space-y-1 text-grayText-primary text-[10px] leading-relaxed font-sans">
+              <li>10 Hz auditory SMR entrainment.</li>
+              <li>Cortisol response control via Phosphatidylserine.</li>
+              <li>L-Threonate to bypass the blood-brain barrier.</li>
+            </ul>
+          </div>
+
+          <!-- Threats -->
+          <div class="border border-amber-200 bg-amber-50/50 p-3 rounded-xl">
+            <strong class="text-brandAmber-text block font-bold mb-1 uppercase tracking-wide">${threatsLabel} (T)</strong>
+            <ul class="list-disc pl-4 space-y-1 text-grayText-primary text-[10px] leading-relaxed font-sans">
+              <li>Processing Lag (F-P speed mismatch).</li>
+              <li>Autonomic dysregulation and visual fatigue.</li>
+              <li>Cognitive buffering under acute stress load.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (tabId === 'supplements') {
+    contentEl.innerHTML = `
+      <div class="space-y-4 font-sans">
+        <div class="bg-white p-4 border border-surface-border rounded-xl shadow-sm">
+          <h3 class="font-bold text-navy text-xs uppercase border-b pb-2 mb-3">Targeted Supplement Protocol</h3>
+          <p class="text-[11px] text-grayText-secondary leading-relaxed mb-4 font-sans">
+            How Case 1's map dictates the exact rationale and dosing of nutritional compounds to support neurofeedback:
+          </p>
+
+          <div class="space-y-3">
+            <div class="border-l-4 border-teal-500 bg-slate-50 p-3 rounded-r-xl">
+              <div class="flex justify-between items-start mb-1">
+                <span class="text-xs font-bold text-navy font-sans">Magnesium L-Threonate (1.5-2g Evening)</span>
+                <span class="text-[9px] bg-teal-50 text-teal-700 px-2 font-mono font-bold uppercase rounded font-sans">Z = -2.2</span>
+              </div>
+              <p class="text-[10px] text-grayText-secondary leading-relaxed font-sans mt-1">
+                <strong>Mechanism:</strong> Rapidly crosses the blood-brain barrier to elevate neural magnesium levels, driving GABA production to support and generate posterior alpha rhythms.
+              </p>
+            </div>
+
+            <div class="border-l-4 border-teal-500 bg-slate-50 p-3 rounded-r-xl">
+              <div class="flex justify-between items-start mb-1">
+                <span class="text-xs font-bold text-navy font-sans">Omega-3 EPA+DHA (2,000mg Split)</span>
+                <span class="text-[9px] bg-teal-50 text-teal-700 px-2 font-mono font-bold uppercase rounded font-sans">Z = -2.2</span>
+              </div>
+              <p class="text-[10px] text-grayText-secondary leading-relaxed font-sans mt-1">
+                <strong>Mechanism:</strong> Incorporates structural DHA into neuronal cell membranes to optimize structural fluidity, resolving signal coherence drop-offs.
+              </p>
+            </div>
+
+            <div class="border-l-4 border-teal-500 bg-slate-50 p-3 rounded-r-xl">
+              <div class="flex justify-between items-start mb-1">
+                <span class="text-xs font-bold text-navy font-sans">Methylated B-Complex (1x AM)</span>
+                <span class="text-[9px] bg-teal-50 text-teal-700 px-2 font-mono font-bold uppercase rounded font-sans">Z = +2.1</span>
+              </div>
+              <p class="text-[10px] text-grayText-secondary leading-relaxed font-sans mt-1">
+                <strong>Mechanism:</strong> Supplies crucial cofactors for dopamine synthesis. Bypasses the MTHFR variant restriction to reduce waking delta wave intrusion and brain fog.
+              </p>
+            </div>
+
+            <div class="border-l-4 border-teal-500 bg-slate-50 p-3 rounded-r-xl">
+              <div class="flex justify-between items-start mb-1">
+                <span class="text-xs font-bold text-navy font-sans">Lion's Mane (1g) & Ubiquinol (200mg)</span>
+                <span class="text-[9px] bg-teal-50 text-teal-700 px-2 font-mono font-bold uppercase rounded font-sans">TBI = 5.92</span>
+              </div>
+              <p class="text-[10px] text-grayText-secondary leading-relaxed font-sans mt-1">
+                <strong>Mechanism:</strong> Lion's Mane stimulates Nerve Growth Factor (NGF) for synaptogenesis, while Ubiquinol supports mitochondrial energy to fuel neural repair following past head impacts.
+              </p>
+            </div>
+
+            <div class="border-l-4 border-teal-500 bg-slate-50 p-3 rounded-r-xl">
+              <div class="flex justify-between items-start mb-1">
+                <span class="text-xs font-bold text-navy font-sans">Phosphatidylserine (PS) (100-300mg Midday)</span>
+                <span class="text-[9px] bg-teal-50 text-teal-700 px-2 font-mono font-bold uppercase rounded font-sans">Universal</span>
+              </div>
+              <p class="text-[10px] text-grayText-secondary leading-relaxed font-sans mt-1">
+                <strong>Mechanism:</strong> Attenuates cortisol release and buffers the autonomic system against sustained cognitive load to prevent late-day energy collapse.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (tabId === 'sleep') {
+    contentEl.innerHTML = `
+      <div class="space-y-4 font-sans">
+        <div class="bg-white p-4 border border-surface-border rounded-xl shadow-sm">
+          <h3 class="font-bold text-navy text-xs uppercase border-b pb-2 mb-3">Entrainment & Sleep Protocol</h3>
+          <p class="text-[11px] text-grayText-secondary leading-relaxed mb-4 font-sans">
+            How Case 1's map dictates schedule-derived entrainment and active sleep restoration:
+          </p>
+
+          <div class="space-y-3">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <strong class="text-navy text-xs block mb-1">1. Pre-Sleep Isochronic Auditory Ramp-Down</strong>
+              <p class="text-[10px] text-grayText-secondary leading-relaxed font-sans mb-2">
+                Designed to calm high-frequency beta tension (Z = +1.5) before sleeping. Listen using stereo headphones for 20 minutes in a dark room:
+              </p>
+              <div class="flex items-center justify-between text-[9px] font-mono text-navy bg-slate-200/50 p-1.5 rounded text-center">
+                <div class="flex-1"><strong>0-7m:</strong> 10 Hz (Alpha)</div>
+                <div class="text-slate-400 shrink-0">→</div>
+                <div class="flex-1"><strong>7-14m:</strong> 6 Hz (Theta)</div>
+                <div class="text-slate-400 shrink-0">→</div>
+                <div class="flex-1"><strong>14-20m:</strong> 3 Hz (Delta)</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <strong class="text-navy text-xs block mb-1">2. 10 Hz Isochronic Evening Entrainment (20 min)</strong>
+              <p class="text-[10px] text-grayText-secondary leading-relaxed font-sans">
+                Acts as a neural pacemaker to pull visual occipital centers out of the Z = -2.2 deficit, stabilizing posterior alpha waves for visual system recovery.
+              </p>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <strong class="text-navy text-xs block mb-1">3. 40 Hz Isochronic Morning Entrainment (10 min)</strong>
+              <p class="text-[10px] text-grayText-secondary leading-relaxed font-sans">
+                Triggers cortical binding to clear waking frontal delta waves (Z = +2.1), maximizing morning decision-making speed and visual tracking focus.
+              </p>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <strong class="text-navy text-xs block mb-1">4. Vagal Tuning & Sleep Locks</strong>
+              <p class="text-[10px] text-grayText-secondary leading-relaxed font-sans">
+                Integrates a strict 7-hour overnight window, diaphragmatic breathing paces (4s inhale, 6s exhale) to trigger vagal tone, and caffeine suspension 8 hours before bed.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function goBackFromExplorer() {
+  if (l2_state.playbookSections) {
+    navigateToL2('screen-l2-home');
+  } else {
+    navigateToL2('screen-discovery-4');
   }
 }

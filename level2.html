@@ -222,6 +222,9 @@
         <button onclick="navigateToL2('screen-clinician-directory')" class="w-full py-3.5 bg-navy text-white font-semibold text-sm rounded-xl hover:bg-navy-hover transition-colors mt-auto shadow-md mb-3">
           Find a Clinician
         </button>
+        <button onclick="navigateToL2('screen-brainmap-explorer')" class="w-full py-3 bg-brandBlue-bg text-brandBlue-text font-semibold text-sm rounded-xl hover:bg-blue-100 transition-colors shadow-sm mb-3">
+          View Example Brain Map & Benefits
+        </button>
         <button onclick="window.location.href='index.html'" class="w-full py-3 bg-white text-navy font-semibold text-sm rounded-xl border border-surface-border hover:bg-slate-50 transition-colors">
           Back to Level 1
         </button>
@@ -661,6 +664,20 @@
             </div>
           </div>
 
+          <!-- Brain Map Explorer Card -->
+          <div onclick="navigateToL2('screen-brainmap-explorer')" class="bg-white border border-surface-border rounded-2xl p-5 cursor-pointer hover:bg-navy transition-colors group shadow-sm flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-brandBlue-bg border border-blue-200 flex items-center justify-center text-brandBlue-text group-hover:bg-navy group-hover:border-navy group-hover:text-white shrink-0 transition-colors">
+                <i class="ti ti-brain text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-navy text-sm mb-0.5 group-hover:text-white transition-colors">Brain Map Case Study</h3>
+                <p class="text-[11px] text-grayText-secondary group-hover:text-white/80 transition-colors">View Case Study 1 maps & program benefits.</p>
+              </div>
+            </div>
+            <i class="ti ti-chevron-right text-grayText-secondary group-hover:text-white transition-colors"></i>
+          </div>
+
           <!-- Daily Supplement Tracker -->
           <div onclick="navigateToL2('screen-supplement-tracker')" class="bg-white border border-surface-border rounded-2xl p-5 cursor-pointer hover:border-navy transition-colors shadow-sm flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -808,6 +825,59 @@
               <!-- Dynamically populated by JS -->
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN E1 — BRAIN MAP EXPLORER & BENEFITS -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden bg-slate-50" id="screen-brainmap-explorer">
+        <!-- Header -->
+        <div class="flex items-center gap-3 mb-4 flex-shrink-0">
+          <button onclick="goBackFromExplorer()" class="text-navy"><i class="ti ti-arrow-left text-xl"></i></button>
+          <h2 class="font-display text-xl font-bold text-navy">Brain Map Case Study</h2>
+        </div>
+        
+        <p class="text-xs text-grayText-secondary mb-4 flex-shrink-0 leading-relaxed font-sans">
+          This case study analyzes the brain mapping findings of a Law Enforcement Officer & Attorney (Damon Stewart, Case 1), showing how qEEG data translates into the playbook.
+        </p>
+
+        <!-- Image Upload Section -->
+        <div class="bg-white border border-surface-border rounded-xl p-4 shadow-sm mb-4 flex-shrink-0">
+          <h3 class="font-bold text-navy text-[11px] uppercase tracking-wide mb-3 flex items-center gap-1"><i class="ti ti-upload text-xs"></i> Actual Uploaded Scans</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="border border-slate-200 rounded-lg p-2 bg-slate-50 relative overflow-hidden">
+              <div class="text-[9px] font-bold text-navy mb-1.5 text-center uppercase tracking-wide">Eyes Open Map</div>
+              <img id="img-eyes-open" src="eyes_open_map.png" onerror="this.style.display='none'; document.getElementById('placeholder-eyes-open').style.display='flex';" class="rounded object-contain h-28 w-full border border-slate-200 bg-white">
+              <div id="placeholder-eyes-open" class="h-28 w-full bg-slate-100 rounded flex flex-col items-center justify-center text-[9px] text-grayText-secondary p-2 text-center">
+                <i class="ti ti-photo-off text-lg text-slate-400 mb-1"></i>
+                <span class="font-semibold">[eyes_open_map.png]</span>
+                <span class="text-[8px] text-slate-400 mt-1">Upload map to root directory</span>
+              </div>
+            </div>
+            <div class="border border-slate-200 rounded-lg p-2 bg-slate-50 relative overflow-hidden">
+              <div class="text-[9px] font-bold text-navy mb-1.5 text-center uppercase tracking-wide">Eyes Closed Map</div>
+              <img id="img-eyes-closed" src="eyes_closed_map.png" onerror="this.style.display='none'; document.getElementById('placeholder-eyes-closed').style.display='flex';" class="rounded object-contain h-28 w-full border border-slate-200 bg-white">
+              <div id="placeholder-eyes-closed" class="h-28 w-full bg-slate-100 rounded flex flex-col items-center justify-center text-[9px] text-grayText-secondary p-2 text-center">
+                <i class="ti ti-photo-off text-lg text-slate-400 mb-1"></i>
+                <span class="font-semibold">[eyes_closed_map.png]</span>
+                <span class="text-[8px] text-slate-400 mt-1">Upload map to root directory</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explorer Tabs -->
+        <div class="flex border-b border-surface-border mb-4 flex-shrink-0 bg-white p-1 rounded-xl border">
+          <button onclick="switchExplorerTab('map')" id="btn-tab-map" class="flex-1 py-2 text-center text-xs font-bold rounded-lg transition-colors bg-navy text-white">qEEG Map</button>
+          <button onclick="switchExplorerTab('swot')" id="btn-tab-swot" class="flex-1 py-2 text-center text-xs font-bold rounded-lg transition-colors text-grayText-secondary hover:text-navy">SWOT</button>
+          <button onclick="switchExplorerTab('supplements')" id="btn-tab-supplements" class="flex-1 py-2 text-center text-xs font-bold rounded-lg transition-colors text-grayText-secondary hover:text-navy">Supplements</button>
+          <button onclick="switchExplorerTab('sleep')" id="btn-tab-sleep" class="flex-1 py-2 text-center text-xs font-bold rounded-lg transition-colors text-grayText-secondary hover:text-navy">Entrainment & Sleep</button>
+        </div>
+
+        <!-- Scrollable Tab Content Container -->
+        <div class="flex-1 overflow-y-auto no-scrollbar pr-1 pb-4" id="explorer-tab-content">
+          <!-- Content populated dynamically by JavaScript -->
         </div>
       </div>
 
