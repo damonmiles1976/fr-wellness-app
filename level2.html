@@ -846,22 +846,45 @@
         <div class="bg-white border border-surface-border rounded-xl p-4 shadow-sm mb-4 flex-shrink-0">
           <h3 class="font-bold text-navy text-[11px] uppercase tracking-wide mb-3 flex items-center gap-1"><i class="ti ti-upload text-xs"></i> Actual Uploaded Scans</h3>
           <div class="grid grid-cols-2 gap-3">
-            <div class="border border-slate-200 rounded-lg p-2 bg-slate-50 relative overflow-hidden">
-              <div class="text-[9px] font-bold text-navy mb-1.5 text-center uppercase tracking-wide">Eyes Open Map</div>
-              <img id="img-eyes-open" src="eyes_open_map.png" onerror="this.style.display='none'; document.getElementById('placeholder-eyes-open').style.display='flex';" class="rounded object-contain h-28 w-full border border-slate-200 bg-white">
+            <div class="border border-slate-200 rounded-lg p-2 bg-slate-50 relative overflow-hidden flex flex-col justify-between">
+              <div class="text-[9px] font-bold text-navy mb-1.5 text-center uppercase tracking-wide">Eyes Open Scan</div>
+              
+              <!-- PDF View -->
+              <div id="pdf-container-eyes-open" class="hidden flex-col items-center justify-center h-28 w-full bg-white rounded border border-slate-200 p-2 text-center">
+                <i class="ti ti-file-description text-3xl text-brandBlue-text mb-1"></i>
+                <span class="text-[9px] font-bold text-navy leading-tight">Eyes Open Report</span>
+                <a href="Brain_Map_Eyes_Open.pdf" target="_blank" class="mt-2 text-[9px] bg-brandBlue-bg text-brandBlue-text font-bold px-2.5 py-1.5 rounded hover:bg-blue-100 transition-colors flex items-center gap-1"><i class="ti ti-external-link"></i> View Scan</a>
+              </div>
+
+              <!-- PNG Image View -->
+              <img id="img-eyes-open" src="" class="hidden rounded object-contain h-28 w-full border border-slate-200 bg-white">
+              
+              <!-- Placeholder -->
               <div id="placeholder-eyes-open" class="h-28 w-full bg-slate-100 rounded flex flex-col items-center justify-center text-[9px] text-grayText-secondary p-2 text-center">
                 <i class="ti ti-photo-off text-lg text-slate-400 mb-1"></i>
-                <span class="font-semibold">[eyes_open_map.png]</span>
-                <span class="text-[8px] text-slate-400 mt-1">Upload map to root directory</span>
+                <span class="font-semibold">[Scan Not Found]</span>
+                <span class="text-[8px] text-slate-400 mt-1">Upload Brain Map Eyes Open.pdf</span>
               </div>
             </div>
-            <div class="border border-slate-200 rounded-lg p-2 bg-slate-50 relative overflow-hidden">
-              <div class="text-[9px] font-bold text-navy mb-1.5 text-center uppercase tracking-wide">Eyes Closed Map</div>
-              <img id="img-eyes-closed" src="eyes_closed_map.png" onerror="this.style.display='none'; document.getElementById('placeholder-eyes-closed').style.display='flex';" class="rounded object-contain h-28 w-full border border-slate-200 bg-white">
+            
+            <div class="border border-slate-200 rounded-lg p-2 bg-slate-50 relative overflow-hidden flex flex-col justify-between">
+              <div class="text-[9px] font-bold text-navy mb-1.5 text-center uppercase tracking-wide">Eyes Closed Scan</div>
+              
+              <!-- PDF View -->
+              <div id="pdf-container-eyes-closed" class="hidden flex-col items-center justify-center h-28 w-full bg-white rounded border border-slate-200 p-2 text-center">
+                <i class="ti ti-file-description text-3xl text-brandBlue-text mb-1"></i>
+                <span class="text-[9px] font-bold text-navy leading-tight">Eyes Closed Report</span>
+                <a href="Brain_Map_Eyes_Closed.pdf" target="_blank" class="mt-2 text-[9px] bg-brandBlue-bg text-brandBlue-text font-bold px-2.5 py-1.5 rounded hover:bg-blue-100 transition-colors flex items-center gap-1"><i class="ti ti-external-link"></i> View Scan</a>
+              </div>
+
+              <!-- PNG Image View -->
+              <img id="img-eyes-closed" src="" class="hidden rounded object-contain h-28 w-full border border-slate-200 bg-white">
+              
+              <!-- Placeholder -->
               <div id="placeholder-eyes-closed" class="h-28 w-full bg-slate-100 rounded flex flex-col items-center justify-center text-[9px] text-grayText-secondary p-2 text-center">
                 <i class="ti ti-photo-off text-lg text-slate-400 mb-1"></i>
-                <span class="font-semibold">[eyes_closed_map.png]</span>
-                <span class="text-[8px] text-slate-400 mt-1">Upload map to root directory</span>
+                <span class="font-semibold">[Scan Not Found]</span>
+                <span class="text-[8px] text-slate-400 mt-1">Upload Brain Map Eyes Closed.pdf</span>
               </div>
             </div>
           </div>

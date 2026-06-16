@@ -1890,6 +1890,7 @@ function navigateToL2(screenId) {
     }
   } else if (screenId === 'screen-brainmap-explorer') {
     switchExplorerTab('map');
+    checkUploadedScans();
   }
 }
 
@@ -2719,4 +2720,64 @@ function goBackFromExplorer() {
   } else {
     navigateToL2('screen-discovery-4');
   }
+}
+
+function checkUploadedScans() {
+  // Check Eyes Open PDF
+  fetch('Brain_Map_Eyes_Open.pdf', { method: 'HEAD' })
+    .then(res => {
+      if (res.ok) {
+        document.getElementById('pdf-container-eyes-open').classList.remove('hidden');
+        document.getElementById('pdf-container-eyes-open').classList.add('flex');
+        document.getElementById('placeholder-eyes-open').classList.add('hidden');
+        document.getElementById('img-eyes-open').classList.add('hidden');
+      } else {
+        checkEyesOpenPng();
+      }
+    })
+    .catch(() => checkEyesOpenPng());
+
+  // Check Eyes Closed PDF
+  fetch('Brain_Map_Eyes_Closed.pdf', { method: 'HEAD' })
+    .then(res => {
+      if (res.ok) {
+        document.getElementById('pdf-container-eyes-closed').classList.remove('hidden');
+        document.getElementById('pdf-container-eyes-closed').classList.add('flex');
+        document.getElementById('placeholder-eyes-closed').classList.add('hidden');
+        document.getElementById('img-eyes-closed').classList.add('hidden');
+      } else {
+        checkEyesClosedPng();
+      }
+    })
+    .catch(() => checkEyesClosedPng());
+}
+
+function checkEyesOpenPng() {
+  const img = document.getElementById('img-eyes-open');
+  if (!img) return;
+  img.src = 'eyes_open_map.png';
+  img.onload = () => {
+    img.classList.remove('hidden');
+    document.getElementById('placeholder-eyes-open').classList.add('hidden');
+    document.getElementById('pdf-container-eyes-open').classList.add('hidden');
+  };
+  img.onerror = () => {
+    img.classList.add('hidden');
+    document.getElementById('placeholder-eyes-open').classList.remove('hidden');
+  };
+}
+
+function checkEyesClosedPng() {
+  const img = document.getElementById('img-eyes-closed');
+  if (!img) return;
+  img.src = 'eyes_closed_map.png';
+  img.onload = () => {
+    img.classList.remove('hidden');
+    document.getElementById('placeholder-eyes-closed').classList.add('hidden');
+    document.getElementById('pdf-container-eyes-closed').classList.add('hidden');
+  };
+  img.onerror = () => {
+    img.classList.add('hidden');
+    document.getElementById('placeholder-eyes-closed').classList.remove('hidden');
+  };
 }
