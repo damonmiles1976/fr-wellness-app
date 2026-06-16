@@ -1,0 +1,26 @@
+# Netlify configuration file for FR Wellness App (public folder root)
+
+# Redirect /level2 or /l2 cleanly to level2.html
+[[redirects]]
+  from = "/level2"
+  to = "/level2.html"
+  status = 200
+
+[[redirects]]
+  from = "/l2"
+  to = "/level2.html"
+  status = 200
+
+# Custom Headers for PWA and Cache Control
+# Ensure the Service Worker is never cached so updates are instant
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "max-age=0, no-cache, no-store, must-revalidate"
+    Service-Worker-Allowed = "/"
+
+# General cache settings for other static assets
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

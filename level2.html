@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-900">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain Performance System</title>
+  <link rel="manifest" href="./manifest.json">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1B2A4A',
+              hover: '#263D6B',
+              dark: '#111B30'
+            },
+            brandBlue: {
+              text: '#2563EB',
+              bg: '#EBF2FF'
+            },
+            brandGreen: {
+              text: '#166534',
+              bg: '#DCFCE7'
+            },
+            brandAmber: {
+              text: '#92400E',
+              bg: '#FEF3C7'
+            },
+            brandRed: {
+              text: '#991B1B',
+              bg: '#FEE2E2'
+            },
+            brandCoral: {
+              text: '#993C1D',
+              bg: '#FAECE7'
+            },
+            brandPurple: {
+              text: '#3C3489',
+              bg: '#EEEDFE'
+            },
+            grayText: {
+              primary: '#374151',
+              secondary: '#6B7280'
+            },
+            surface: {
+              DEFAULT: '#F9FAFB',
+              border: '#E5E7EB'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            display: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body class="h-full flex items-center justify-center font-sans antialiased text-grayText-primary selection:bg-brandBlue-bg selection:text-brandBlue-text">
+
+  <!-- Mobile Frame -->
+  <div class="mobile-frame bg-white flex flex-col relative overflow-hidden">
+    
+    <!-- Top Status Bar -->
+    <div class="bg-navy px-5 pt-3 pb-2 flex justify-between items-center text-xs text-white/95 font-medium z-50">
+      <span id="phone-clock">09:41 AM</span>
+      <div class="flex items-center gap-1.5 opacity-80">
+        <i class="ti ti-wifi text-[14px]"></i>
+        <i class="ti ti-antenna text-[14px]"></i>
+        <i class="ti ti-battery-4 text-[14px]"></i>
+      </div>
+    </div>
+
+    <!-- Active Screen Area (Scrolling) -->
+    <div class="flex-1 overflow-y-auto no-scrollbar bg-slate-50 flex flex-col relative pb-6" id="app-screen-container">
+
+      <!-- ================================================================ -->
+      <!-- SCREEN D1 — DISCOVERY FLOW: POPULATION SELECTION -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden" id="screen-discovery-1">
+        <button onclick="window.location.href='index.html'" class="self-start text-navy mb-4"><i class="ti ti-arrow-left text-xl"></i></button>
+        <div class="my-auto py-4">
+          <div class="text-[11px] font-bold text-grayText-secondary tracking-widest uppercase mb-1">Brain Performance System</div>
+          <h2 class="font-display text-2xl font-bold text-navy mb-2">Who are you?</h2>
+          <p class="text-sm text-grayText-secondary mb-6">Select your profile to continue.</p>
+
+          <div class="space-y-3">
+            <div onclick="selectPopulation('First Responder')" class="bg-white border border-surface-border rounded-xl p-4 cursor-pointer hover:border-navy transition-colors shadow-sm flex items-center justify-between">
+              <div>
+                <strong class="text-navy text-sm block">First Responder</strong>
+                <p class="text-[11px] text-grayText-secondary mt-0.5">Law Enforcement, Fire, EMS, Dispatch.</p>
+              </div>
+              <i class="ti ti-chevron-right text-grayText-secondary"></i>
+            </div>
+            <div onclick="selectPopulation('Veteran')" class="bg-white border border-surface-border rounded-xl p-4 cursor-pointer hover:border-navy transition-colors shadow-sm flex items-center justify-between">
+              <div>
+                <strong class="text-navy text-sm block">Military Veteran</strong>
+                <p class="text-[11px] text-grayText-secondary mt-0.5">Mission and post-service cognitive fitness.</p>
+              </div>
+              <i class="ti ti-chevron-right text-grayText-secondary"></i>
+            </div>
+            <div onclick="selectPopulation('Executive')" class="bg-white border border-surface-border rounded-xl p-4 cursor-pointer hover:border-navy transition-colors shadow-sm flex items-center justify-between">
+              <div>
+                <strong class="text-navy text-sm block">Corporate Executive</strong>
+                <p class="text-[11px] text-grayText-secondary mt-0.5">Peak performance and decision quality.</p>
+              </div>
+              <i class="ti ti-chevron-right text-grayText-secondary"></i>
+            </div>
+            <div onclick="selectPopulation('Athlete')" class="bg-white border border-surface-border rounded-xl p-4 cursor-pointer hover:border-navy transition-colors shadow-sm flex items-center justify-between">
+              <div>
+                <strong class="text-navy text-sm block">Athlete</strong>
+                <p class="text-[11px] text-grayText-secondary mt-0.5">Competitive edge and flow state access.</p>
+              </div>
+              <i class="ti ti-chevron-right text-grayText-secondary"></i>
+            </div>
+            <div onclick="selectPopulation('Student')" class="bg-white border border-surface-border rounded-xl p-4 cursor-pointer hover:border-navy transition-colors shadow-sm flex items-center justify-between">
+              <div>
+                <strong class="text-navy text-sm block">Student</strong>
+                <p class="text-[11px] text-grayText-secondary mt-0.5">Academic optimization and endurance.</p>
+              </div>
+              <i class="ti ti-chevron-right text-grayText-secondary"></i>
+            </div>
+            <div onclick="selectPopulation('Cognitive Longevity')" class="bg-white border border-surface-border rounded-xl p-4 cursor-pointer hover:border-navy transition-colors shadow-sm flex items-center justify-between">
+              <div>
+                <strong class="text-navy text-sm block">Brain Health & Longevity</strong>
+                <p class="text-[11px] text-grayText-secondary mt-0.5">Proactive cognitive maintenance.</p>
+              </div>
+              <i class="ti ti-chevron-right text-grayText-secondary"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN D2 — DISCOVERY FLOW: BRAIN PREVIEW QUIZ -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden" id="screen-discovery-2">
+        <button onclick="navigateToL2('screen-discovery-1')" class="self-start text-navy mb-4"><i class="ti ti-arrow-left text-xl"></i></button>
+        <div class="flex-1 flex flex-col justify-center">
+          <div class="text-[11px] font-bold text-coral tracking-widest uppercase mb-1">Brain Preview</div>
+          <h2 id="quiz-question-title" class="font-display text-2xl font-bold text-navy mb-6">Question 1 of 12</h2>
+          <p id="quiz-question-text" class="text-sm text-grayText-primary mb-6"></p>
+          <div id="quiz-options-container" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="mt-4 flex justify-between items-center">
+          <div class="flex gap-1" id="quiz-progress-dots">
+            <!-- Dots populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN D3 — DISCOVERY FLOW: PREVIEW PROFILE -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden" id="screen-discovery-3">
+        <div class="flex-1 overflow-y-auto no-scrollbar pb-6 mt-4">
+          <div class="text-[11px] font-bold text-coral tracking-widest uppercase mb-1">Hypothesis</div>
+          <h2 class="font-display text-2xl font-bold text-navy mb-4">This is what your map <span class="italic text-grayText-secondary">might</span> look like.</h2>
+          <p class="text-sm text-grayText-secondary mb-6">Every person's findings are different. This preview is generated from your self-reported tendencies, but the only way to know yours is to see your actual data.</p>
+          
+          <div id="discovery-3-preview-container" class="space-y-4 relative">
+            <div class="p-4 bg-white border border-surface-border rounded-xl shadow-sm filter blur-[3px]">
+              <strong class="text-navy text-sm block mb-1">S01 Brain Profile</strong>
+              <p class="text-xs text-grayText-secondary">Executive Summary: Your cognitive architecture suggests a high-capacity frontal network combined with rapid posterior depletion...</p>
+            </div>
+            <div class="p-4 bg-white border border-surface-border rounded-xl shadow-sm filter blur-[3px]">
+              <strong class="text-navy text-sm block mb-1">S02 Daily Schedule</strong>
+              <p class="text-xs text-grayText-secondary">Your Sprint Zone optimally engages between 0800 and 1100, aligning with your frontal alpha peak frequency...</p>
+            </div>
+            <div class="p-4 bg-white border border-surface-border rounded-xl shadow-sm filter blur-[3px]">
+              <strong class="text-navy text-sm block mb-1">S06 Supplement Protocol</strong>
+              <p class="text-xs text-grayText-secondary">Target: Posterior alpha deficit.<br>Compound: Magnesium L-Threonate, 2g evening...</p>
+            </div>
+            
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
+              <div class="bg-white/95 backdrop-blur-md border border-slate-200 p-5 rounded-2xl shadow-xl">
+                <i class="ti ti-lock text-3xl text-navy mb-3"></i>
+                <h3 class="font-bold text-navy mb-2">Unlock Your Real Playbook</h3>
+                <p class="text-xs text-grayText-secondary">Your actual Brain Performance Playbook requires objective Z-score data from a clinical qEEG scan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button onclick="navigateToL2('screen-discovery-4')" class="w-full py-3.5 bg-navy text-white text-sm font-semibold rounded-xl hover:bg-navy-hover transition-colors mt-auto shadow-md">
+          See How To Get Scanned
+        </button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN D4 — DISCOVERY FLOW: BRIDGE TO BRAIN MAPPING -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden" id="screen-discovery-4">
+        <button onclick="navigateToL2('screen-discovery-3')" class="self-start text-navy mb-4"><i class="ti ti-arrow-left text-xl"></i></button>
+        <div class="my-auto text-center flex flex-col items-center">
+          <div class="w-16 h-16 rounded-full bg-brandBlue-bg flex items-center justify-center text-3xl mb-6 text-brandBlue-text">
+            <i class="ti ti-brain"></i>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-navy mb-4">Start with your map.</h2>
+          <p class="text-sm text-grayText-secondary leading-relaxed mb-6">
+            Your Brain Performance Playbook starts with your brain map. Book a session with a certified Brain Performance Network clinician near you.
+          </p>
+        </div>
+        <button onclick="navigateToL2('screen-clinician-directory')" class="w-full py-3.5 bg-navy text-white font-semibold text-sm rounded-xl hover:bg-navy-hover transition-colors mt-auto shadow-md mb-3">
+          Find a Clinician
+        </button>
+        <button onclick="window.location.href='index.html'" class="w-full py-3 bg-white text-navy font-semibold text-sm rounded-xl border border-surface-border hover:bg-slate-50 transition-colors">
+          Back to Level 1
+        </button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN B1 — CLINICIAN DIRECTORY -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden" id="screen-clinician-directory">
+        <div class="flex items-center gap-3 mb-4 flex-shrink-0">
+          <button onclick="navigateToL2('screen-discovery-4')" class="text-navy"><i class="ti ti-arrow-left text-xl"></i></button>
+          <h2 class="font-display text-xl font-bold text-navy">Certified Clinicians</h2>
+        </div>
+        <p class="text-xs text-grayText-secondary mb-4 flex-shrink-0">Select a Brain Performance Network partner in the Chicago area to book your qEEG scan.</p>
+        
+        <div class="flex-1 overflow-y-auto no-scrollbar space-y-4 pr-1" id="clinician-list-container">
+          <!-- Dynamically populated by JS from L2_MOCK_CLINICIANS -->
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN B2 — CLINICIAN DETAIL -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden" id="screen-clinician-detail">
+        <div class="flex items-center gap-3 mb-6 flex-shrink-0">
+          <button onclick="navigateToL2('screen-clinician-directory')" class="text-navy"><i class="ti ti-arrow-left text-xl"></i></button>
+          <h2 class="font-display text-xl font-bold text-navy">Clinician Profile</h2>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-6 pr-1" id="clinician-detail-content">
+          <!-- Dynamically populated by JS -->
+        </div>
+        
+        <button id="clinician-book-btn" class="w-full py-3.5 bg-navy text-white text-sm font-semibold rounded-xl hover:bg-navy-hover transition-colors shadow-md mt-auto">
+          Confirm and Review Checklist
+        </button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN B3 — PRE-APPOINTMENT CHECKLIST -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden" id="screen-clinician-checklist">
+        <div class="flex items-center gap-3 mb-6 flex-shrink-0">
+          <button onclick="navigateToL2('screen-clinician-directory')" class="text-navy"><i class="ti ti-arrow-left text-xl"></i></button>
+          <h2 class="font-display text-xl font-bold text-navy">Pre-Scan Checklist</h2>
+        </div>
+        
+        <p class="text-sm text-grayText-secondary mb-6 flex-shrink-0">Follow these instructions strictly to ensure a clean EEG signal and accurate Z-score mapping.</p>
+        
+        <div class="flex-1 space-y-4 overflow-y-auto no-scrollbar">
+          <div class="flex gap-3 bg-white p-4 border border-surface-border rounded-xl shadow-sm">
+            <div class="w-6 h-6 rounded-full bg-brandAmber-bg text-brandAmber-text flex items-center justify-center shrink-0"><i class="ti ti-coffee-off text-sm"></i></div>
+            <div>
+              <strong class="text-navy text-xs uppercase font-bold tracking-wide">No Caffeine (24h)</strong>
+              <p class="text-[11px] text-grayText-secondary mt-0.5">Strictly avoid coffee, energy drinks, tea, and soda for 24 hours prior. Caffeine alters brain rhythms significantly.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 bg-white p-4 border border-surface-border rounded-xl shadow-sm">
+            <div class="w-6 h-6 rounded-full bg-brandBlue-bg text-brandBlue-text flex items-center justify-center shrink-0"><i class="ti ti-wash-drycare text-sm"></i></div>
+            <div>
+              <strong class="text-navy text-xs uppercase font-bold tracking-wide">Clean Hair (No Products)</strong>
+              <p class="text-[11px] text-grayText-secondary mt-0.5">Wash hair thoroughly on appointment day. Do not apply oils, gels, sprays, or leave-in conditioners which block sensor signals.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 bg-white p-4 border border-surface-border rounded-xl shadow-sm">
+            <div class="w-6 h-6 rounded-full bg-brandGreen-bg text-brandGreen-text flex items-center justify-center shrink-0"><i class="ti ti-pill text-sm"></i></div>
+            <div>
+              <strong class="text-navy text-xs uppercase font-bold tracking-wide">Medication & Supplement List</strong>
+              <p class="text-[11px] text-grayText-secondary mt-0.5">Prepare a list of all current supplements and prescribed medications to share with the clinician.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 bg-white p-4 border border-surface-border rounded-xl shadow-sm">
+            <div class="w-6 h-6 rounded-full bg-brandCoral-bg text-brandCoral-text flex items-center justify-center shrink-0"><i class="ti ti-id-card text-sm"></i></div>
+            <div>
+              <strong class="text-navy text-xs uppercase font-bold tracking-wide">Bring Photo ID</strong>
+              <p class="text-[11px] text-grayText-secondary mt-0.5">A valid government-issued photo ID is required for verification at check-in.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 bg-white p-4 border border-surface-border rounded-xl shadow-sm">
+            <div class="w-6 h-6 rounded-full bg-navy text-white flex items-center justify-center shrink-0"><i class="ti ti-clock text-sm"></i></div>
+            <div>
+              <strong class="text-navy text-xs uppercase font-bold tracking-wide">Arrive 15 Minutes Early</strong>
+              <p class="text-[11px] text-grayText-secondary mt-0.5">Arrive early to complete check-in paperwork. The sensor cap setup takes approximately 15 minutes.</p>
+            </div>
+          </div>
+        </div>
+        
+        <button onclick="navigateToL2('screen-clinician-handoff')" class="w-full py-3.5 bg-navy text-white text-sm font-semibold rounded-xl hover:bg-navy-hover transition-colors shadow-md mt-6">
+          I Understand, Go to Handoff
+        </button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN B4 — POST-SCAN HANDOFF -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden" id="screen-clinician-handoff">
+        <div class="flex items-center gap-3 mb-6 flex-shrink-0">
+          <button onclick="navigateToL2('screen-clinician-checklist')" class="text-navy"><i class="ti ti-arrow-left text-xl"></i></button>
+          <h2 class="font-display text-xl font-bold text-navy">Handoff Instructions</h2>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto no-scrollbar space-y-6 pr-1 pb-6">
+          <div class="bg-brandBlue-bg border-l-4 border-brandBlue-text p-4 rounded-r-xl">
+            <h4 class="font-bold text-navy text-xs uppercase mb-1">What happens after the scan?</h4>
+            <p class="text-xs text-grayText-secondary leading-relaxed">
+              Your clinician will process your recording, remove artifacts, compare it against the normative database, and issue a report within <strong>5 to 7 business days</strong>.
+            </p>
+          </div>
+          
+          <div>
+            <h4 class="font-bold text-navy text-sm mb-3">What to enter into the app:</h4>
+            <p class="text-xs text-grayText-secondary mb-4">When you receive your clinical report, enter these 6 key numbers to generate your Playbook:</p>
+            
+            <div class="space-y-3">
+              <div class="border border-surface-border rounded-xl p-3 bg-white">
+                <strong class="text-navy text-xs block mb-0.5">1. Posterior Alpha Z-Score</strong>
+                <p class="text-[11px] text-grayText-secondary">Represents the power of alpha rhythm in occipital/parietal regions (O1, O2, P3, P4).</p>
+              </div>
+              <div class="border border-surface-border rounded-xl p-3 bg-white">
+                <strong class="text-navy text-xs block mb-0.5">2. Posterior Alpha Peak Frequency (Hz)</strong>
+                <p class="text-[11px] text-grayText-secondary">The specific rhythm speed in your visual centers (normally around 10 Hz).</p>
+              </div>
+              <div class="border border-surface-border rounded-xl p-3 bg-white">
+                <strong class="text-navy text-xs block mb-0.5">3. Frontal Alpha Peak Frequency (Hz)</strong>
+                <p class="text-[11px] text-grayText-secondary">The rhythm speed in prefrontal executive centers. (Usually frontal should match posterior).</p>
+              </div>
+              <div class="border border-surface-border rounded-xl p-3 bg-white">
+                <strong class="text-navy text-xs block mb-0.5">4. Frontal Delta Z-Score (FP1/F7)</strong>
+                <p class="text-[11px] text-grayText-secondary">Measures slow-wave activity. High values suggest executive buffering or exhaustion.</p>
+              </div>
+              <div class="border border-surface-border rounded-xl p-3 bg-white">
+                <strong class="text-navy text-xs block mb-0.5">5. Beta Regulation Z-Score</strong>
+                <p class="text-[11px] text-grayText-secondary">Measures hyper-vigilance or tension bands (high beta activity).</p>
+              </div>
+              <div class="border border-surface-border rounded-xl p-3 bg-white">
+                <strong class="text-navy text-xs block mb-0.5">6. TBI Severity Index</strong>
+                <p class="text-[11px] text-grayText-secondary">A composite metric mapping past traumatic brain loading or impact markers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <button onclick="navigateToL2('screen-l2-profile')" class="w-full py-3.5 bg-navy text-white text-sm font-semibold rounded-xl hover:bg-navy-hover transition-colors shadow-md mt-auto">
+          Begin Playbook Setup
+        </button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN P1 — LEVEL 2 PROFILE & QEEG DATA ENTRY -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden" id="screen-l2-profile">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="font-display text-xl font-bold text-navy">Clinical Data Entry</h2>
+          <button onclick="loadMockData()" class="text-[11px] font-bold bg-brandBlue-bg text-brandBlue-text px-3 py-1.5 rounded-full hover:bg-blue-100 transition-colors">
+            Load Mock Data
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-6">
+          
+          <!-- Contextual Setup -->
+          <div>
+            <h3 class="text-sm font-bold text-navy border-b border-surface-border pb-2 mb-3">Profile Context</h3>
+            <div class="space-y-3">
+              <div>
+                <label class="text-[11px] font-bold text-grayText-secondary uppercase">Life Profile</label>
+                <select id="input-lifeProfile" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text">
+                  <option value="">Select...</option>
+                  <option value="Solo Operator">Solo Operator</option>
+                  <option value="Family Operator">Family Operator</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-grayText-secondary uppercase">Daily Schedule</label>
+                <select id="input-dailySchedule" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text">
+                  <option value="">Select...</option>
+                  <option value="Standard">Standard (9-5)</option>
+                  <option value="Early riser">Early Riser</option>
+                  <option value="Late">Late Shift</option>
+                  <option value="Rotating">Rotating/Irregular</option>
+                </select>
+              </div>
+              <div id="dynamic-context-fields-container" class="space-y-3">
+                <!-- Dynamically populated by JS depending on population -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Level 1 Telemetry Pre-fill (First Responder Only) -->
+          <div id="l1-telemetry-container" class="hidden bg-slate-100 border border-surface-border rounded-xl p-4 shadow-sm">
+            <h4 class="font-bold text-navy text-xs uppercase mb-2 flex items-center gap-1.5">
+              <i class="ti ti-activity text-sm text-coral"></i> Level 1 Telemetry Pre-Fill
+            </h4>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <span class="text-[9px] text-grayText-secondary uppercase font-bold block">30-Day Sleep Avg</span>
+                <span id="l1-sleep-val" class="text-sm font-bold text-navy font-mono">6.2 hrs</span>
+              </div>
+              <div>
+                <span class="text-[9px] text-grayText-secondary uppercase font-bold block">30-Day OT Avg</span>
+                <span id="l1-ot-val" class="text-sm font-bold text-navy font-mono">14.5 hrs</span>
+              </div>
+            </div>
+            <div class="mt-2 text-[10px] text-grayText-secondary leading-relaxed border-t border-slate-200 pt-2">
+              Sourced directly from your Level 1 Shift Log. Sleep averages and workload are factored into your zone duration recommendations.
+            </div>
+          </div>
+
+          <!-- qEEG Metrics -->
+          <div>
+            <h3 class="text-sm font-bold text-navy border-b border-surface-border pb-2 mb-3 flex items-center justify-between">
+              <span>qEEG Metrics</span>
+              <i class="ti ti-info-circle text-grayText-secondary cursor-pointer" onclick="alert('Enter objective Z-scores and Peak Frequencies from your clinical EEG report.')"></i>
+            </h3>
+            
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <label class="text-[10px] font-bold text-grayText-secondary uppercase tracking-wide">Posterior Alpha (Z)</label>
+                    <button type="button" onclick="toggleTooltip('tooltip-postAlphaZ')" class="text-grayText-secondary hover:text-navy"><i class="ti ti-info-circle text-[13px]"></i></button>
+                  </div>
+                  <input type="number" step="0.1" id="input-postAlphaZ" placeholder="-1.5" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text font-mono">
+                  <div id="tooltip-postAlphaZ" class="hidden text-[10px] text-brandBlue-text bg-brandBlue-bg p-2.5 rounded-lg mt-1 leading-relaxed">
+                    This number tells us how much power your brain generates in its visual and attention centers compared to people your age. Lower numbers mean this area is running quieter than expected.
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between">
+                    <label class="text-[10px] font-bold text-grayText-secondary uppercase tracking-wide">Post. Alpha Peak (Hz)</label>
+                    <button type="button" onclick="toggleTooltip('tooltip-postAlphaHz')" class="text-grayText-secondary hover:text-navy"><i class="ti ti-info-circle text-[13px]"></i></button>
+                  </div>
+                  <input type="number" step="0.1" id="input-postAlphaHz" placeholder="9.5" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text font-mono">
+                  <div id="tooltip-postAlphaHz" class="hidden text-[10px] text-brandBlue-text bg-brandBlue-bg p-2.5 rounded-lg mt-1 leading-relaxed">
+                    Measures the speed (in Hz) of your posterior alpha rhythm. Values lower than 9-10 Hz indicate visual processing fatigue or slow recovery speed.
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <label class="text-[10px] font-bold text-grayText-secondary uppercase tracking-wide">Frontal Alpha Peak (Hz)</label>
+                    <button type="button" onclick="toggleTooltip('tooltip-frontAlphaHz')" class="text-grayText-secondary hover:text-navy"><i class="ti ti-info-circle text-[13px]"></i></button>
+                  </div>
+                  <input type="number" step="0.1" id="input-frontAlphaHz" placeholder="10.0" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text font-mono">
+                  <div id="tooltip-frontAlphaHz" class="hidden text-[10px] text-brandBlue-text bg-brandBlue-bg p-2.5 rounded-lg mt-1 leading-relaxed">
+                    Measures the speed of your executive attention rhythm. If this runs significantly faster than your posterior rhythm, it causes 'processing lag'.
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between">
+                    <label class="text-[10px] font-bold text-grayText-secondary uppercase tracking-wide">Frontal Delta (Z)</label>
+                    <button type="button" onclick="toggleTooltip('tooltip-frontDeltaZ')" class="text-grayText-secondary hover:text-navy"><i class="ti ti-info-circle text-[13px]"></i></button>
+                  </div>
+                  <input type="number" step="0.1" id="input-frontDeltaZ" placeholder="2.0" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text font-mono">
+                  <div id="tooltip-frontDeltaZ" class="hidden text-[10px] text-brandBlue-text bg-brandBlue-bg p-2.5 rounded-lg mt-1 leading-relaxed">
+                    Measures slow-wave sleep activity in your prefrontal cortex during waking hours. High values (Z &gt; +1.5) indicate cognitive fatigue or 'brain battery' depletion.
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <label class="text-[10px] font-bold text-grayText-secondary uppercase tracking-wide">Beta Regulation (Z)</label>
+                    <button type="button" onclick="toggleTooltip('tooltip-betaRegZ')" class="text-grayText-secondary hover:text-navy"><i class="ti ti-info-circle text-[13px]"></i></button>
+                  </div>
+                  <input type="number" step="0.1" id="input-betaRegZ" placeholder="1.2" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text font-mono">
+                  <div id="tooltip-betaRegZ" class="hidden text-[10px] text-brandBlue-text bg-brandBlue-bg p-2.5 rounded-lg mt-1 leading-relaxed">
+                    Measures high-frequency beta activity representing alert attention or tension. Elevated beta suggests a hyper-vigilant state or difficulties winding down.
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between">
+                    <label class="text-[10px] font-bold text-grayText-secondary uppercase tracking-wide">TBI Severity Index</label>
+                    <button type="button" onclick="toggleTooltip('tooltip-tbiIndex')" class="text-grayText-secondary hover:text-navy"><i class="ti ti-info-circle text-[13px]"></i></button>
+                  </div>
+                  <input type="number" step="0.1" id="input-tbiIndex" placeholder="4.5" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text font-mono">
+                  <div id="tooltip-tbiIndex" class="hidden text-[10px] text-brandBlue-text bg-brandBlue-bg p-2.5 rounded-lg mt-1 leading-relaxed">
+                    Calculated index of past physical head loading or micro-trauma. High index scores (&gt; 4.0) trigger neuroprotective nutritional recommendations.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Fields -->
+          <div>
+            <h3 class="text-sm font-bold text-navy border-b border-surface-border pb-2 mb-3">Optional Parameters</h3>
+            <div class="space-y-3">
+              <div>
+                <label class="text-[11px] font-bold text-grayText-secondary uppercase">Recording Date</label>
+                <input type="date" id="input-scanDate" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text font-mono">
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-grayText-secondary uppercase">Normative Database Used</label>
+                <select id="input-normativeDatabase" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text">
+                  <option value="NeuroGuide">NeuroGuide (N=625+)</option>
+                  <option value="qEEG-Pro">qEEG-Pro Cross-Validation</option>
+                  <option value="Other">Other Database</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-grayText-secondary uppercase">Current Supplement Stack</label>
+                <textarea id="input-supplements" rows="2" placeholder="List your current supplements (e.g. Melatonin, Multivitamin) for contraindication screening..." class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="saveProfileAndGenerate()" class="w-full py-3.5 bg-navy text-white text-sm font-semibold rounded-xl hover:bg-navy-hover transition-colors mt-auto shadow-md flex items-center justify-center gap-2 flex-shrink-0">
+          <i class="ti ti-wand"></i> Generate Playbook
+        </button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN L1 — AI GENERATION LOADING -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden bg-white" id="screen-l2-loading">
+        <div class="flex-1 flex flex-col items-center justify-center text-center">
+          <div class="w-20 h-20 border-4 border-brandBlue-bg border-t-brandBlue-text rounded-full animate-spin mb-8"></div>
+          <h2 class="font-display text-2xl font-bold text-navy mb-4">Generating Playbook...</h2>
+          <p class="text-sm text-grayText-secondary max-w-[250px] mx-auto mb-6" id="l2-loading-status">
+            Connecting to Brain Performance AI engine...
+          </p>
+          <div id="l2-loading-progress-container" class="w-full max-w-[280px] mx-auto text-left space-y-2 border border-surface-border bg-slate-50 rounded-xl p-4 shadow-sm hidden">
+            <!-- Dynamically populated status of 9 sections -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN S1 — SETTINGS PANEL -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden bg-slate-50" id="screen-l2-settings">
+        <div class="flex items-center gap-3 mb-6 flex-shrink-0">
+          <button onclick="navigateToL2('screen-l2-home')" class="text-navy"><i class="ti ti-arrow-left text-xl"></i></button>
+          <h2 class="font-display text-xl font-bold text-navy">Settings</h2>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto no-scrollbar space-y-6 pb-6">
+          
+          <!-- Anthropic API Settings -->
+          <div class="bg-white border border-surface-border rounded-xl p-4 shadow-sm">
+            <h3 class="font-bold text-navy text-xs uppercase mb-3 flex items-center gap-1.5"><i class="ti ti-key text-brandBlue-text"></i> Anthropic API Configuration</h3>
+            <p class="text-[11px] text-grayText-secondary mb-3 leading-relaxed font-sans">Input an Anthropic API key to enable real-time personalized generation via Claude 3.5 Sonnet. If empty, the app uses the client-side rules engine.</p>
+            <div class="space-y-2">
+              <label class="text-[9px] font-bold text-grayText-secondary uppercase">Anthropic API Key</label>
+              <input type="password" id="input-apiKey" placeholder="sk-ant-..." class="w-full p-2.5 border border-surface-border rounded-lg text-xs text-navy outline-none focus:border-brandBlue-text font-mono">
+            </div>
+            <button onclick="saveSettings()" class="w-full mt-3 py-2 bg-brandBlue-bg hover:bg-blue-100 text-brandBlue-text font-bold text-xs rounded-lg transition-colors">
+              Save API Key
+            </button>
+          </div>
+
+          <!-- Playbook Archive -->
+          <div class="bg-white border border-surface-border rounded-xl p-4 shadow-sm">
+            <h3 class="font-bold text-navy text-xs uppercase mb-2 flex items-center gap-1.5"><i class="ti ti-archive text-brandAmber-text"></i> Playbook Version History</h3>
+            <p class="text-[11px] text-grayText-secondary mb-3">View and compare historical playbooks generated at earlier reassessment milestones.</p>
+            <div id="settings-archive-list" class="space-y-2 text-xs text-grayText-secondary">
+              <!-- Populated by JS -->
+              <p class="italic text-[10px]">No historical versions archived yet.</p>
+            </div>
+          </div>
+
+          <!-- System Actions -->
+          <div class="bg-white border border-surface-border rounded-xl p-4 shadow-sm space-y-3">
+            <h3 class="font-bold text-navy text-xs uppercase pb-2 border-b border-slate-100 flex items-center gap-1.5"><i class="ti ti-adjustments text-brandPurple-text"></i> System Actions</h3>
+            <button onclick="navigateToL2('screen-l2-profile')" class="w-full py-2.5 bg-slate-50 hover:bg-slate-100 border border-surface-border text-navy font-bold text-xs rounded-lg transition-colors flex items-center justify-center gap-1.5">
+              <i class="ti ti-edit"></i> Edit Brain Map Z-Scores
+            </button>
+            <button onclick="resetL2State()" class="w-full py-2.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold text-xs rounded-lg transition-colors flex items-center justify-center gap-1.5">
+              <i class="ti ti-trash"></i> Reset All Data
+            </button>
+          </div>
+
+          <!-- App Navigation -->
+          <button onclick="window.location.href='index.html'" class="w-full py-3 bg-white text-navy font-bold text-xs rounded-xl border border-surface-border hover:bg-slate-50 transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+            <i class="ti ti-arrow-back-up"></i> Return to Level 1
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN H1 — LEVEL 2 HOME DASHBOARD -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col h-full bg-slate-50 hidden relative" id="screen-l2-home">
+        
+        <!-- Header -->
+        <div class="bg-navy p-6 shadow-sm text-white flex-shrink-0 relative overflow-hidden flex items-center justify-between z-10">
+          <div class="absolute inset-0 bg-gradient-to-tr from-navy to-purple-900 opacity-50"></div>
+          <div class="relative z-10 flex flex-col">
+            <span class="text-[10px] text-brandBlue-bg font-bold tracking-widest uppercase mb-1">Level 2: Clinical Execution</span>
+            <h2 class="font-display font-bold text-2xl leading-tight">My Program</h2>
+          </div>
+          <div class="relative z-10">
+            <button onclick="navigateToL2('screen-l2-settings')" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              <i class="ti ti-settings text-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto no-scrollbar p-5 pb-20 space-y-6">
+          
+          <!-- Neurofeedback Session Tracker -->
+          <div class="bg-white border border-surface-border rounded-2xl p-5 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-5">
+              <i class="ti ti-brain text-6xl"></i>
+            </div>
+            <h3 class="font-display font-bold text-navy text-lg mb-1">Neurofeedback Milestone</h3>
+            <p class="text-xs text-grayText-secondary mb-4">Track your 30-session clinical protocol progress.</p>
+            
+            <div class="mb-2 flex justify-between items-end">
+              <span class="text-3xl font-bold text-navy" id="l2-session-count">0</span>
+              <span class="text-xs font-bold text-grayText-secondary mb-1">/ 30 Sessions</span>
+            </div>
+            
+            <div class="w-full bg-slate-100 rounded-full h-3 mb-5 overflow-hidden border border-surface-border">
+              <div id="l2-session-progress" class="bg-gradient-to-r from-teal-400 to-teal-600 h-3 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+            </div>
+            
+            <button onclick="logNeurofeedbackSession()" class="w-full py-3 bg-teal-50 border border-teal-200 text-teal-700 font-bold text-sm rounded-xl hover:bg-teal-100 transition-colors flex items-center justify-center gap-2">
+              <i class="ti ti-plus"></i> Log Session Completion
+            </button>
+          </div>
+
+          <!-- Playbook Access -->
+          <div onclick="navigateToL2('screen-l2-playbook')" class="bg-navy border border-navy-dark rounded-2xl p-5 cursor-pointer hover:bg-navy-hover transition-colors shadow-md flex items-center justify-between text-white relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-tr from-transparent to-brandBlue-text/20"></div>
+            <div class="relative z-10">
+              <h3 class="font-display font-bold text-lg mb-1">My Playbook</h3>
+              <p class="text-xs text-white/80">View your personalized 9-section protocol.</p>
+            </div>
+            <div class="relative z-10 w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+              <i class="ti ti-book text-xl"></i>
+            </div>
+          </div>
+
+          <!-- Daily Supplement Tracker -->
+          <div onclick="navigateToL2('screen-supplement-tracker')" class="bg-white border border-surface-border rounded-2xl p-5 cursor-pointer hover:border-navy transition-colors shadow-sm flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-600 shrink-0">
+                <i class="ti ti-pill text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-navy text-sm mb-0.5">Supplement Tracker</h3>
+                <p class="text-[11px] text-grayText-secondary">Log daily intake and check weekly compliance.</p>
+              </div>
+            </div>
+            <i class="ti ti-chevron-right text-grayText-secondary"></i>
+          </div>
+
+          <!-- Processing Lag Card -->
+          <div onclick="showProcessingLagModal()" class="bg-white border border-surface-border rounded-2xl p-5 cursor-pointer hover:border-navy transition-colors shadow-sm flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-brandBlue-bg flex items-center justify-center text-brandBlue-text shrink-0">
+                <i class="ti ti-hourglass-empty text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-navy text-sm mb-0.5">Processing Lag</h3>
+                <p class="text-[11px] text-grayText-secondary">Tap if you experience hesitation or execution block.</p>
+              </div>
+            </div>
+            <i class="ti ti-chevron-right text-grayText-secondary"></i>
+          </div>
+
+          <!-- Emergency Reset Button -->
+          <div onclick="startL2RedZone()" class="bg-brandRed-bg border border-red-200 rounded-2xl p-5 cursor-pointer hover:bg-red-100 transition-colors shadow-sm flex items-center justify-between mt-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center text-white shrink-0">
+                <i class="ti ti-alert-triangle text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-red-900 text-sm mb-0.5">Processing Lag Reset</h3>
+                <p class="text-[11px] text-red-800/80 leading-tight">Initiate emergency protocol if you are in the Red Zone.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN PB1 — PLAYBOOK DASHBOARD -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col h-full bg-slate-50 hidden relative" id="screen-l2-playbook">
+        
+        <!-- Header -->
+        <div class="bg-navy p-5 shadow-sm text-white flex-shrink-0 relative overflow-hidden flex items-center justify-between z-10">
+          <div class="absolute inset-0 bg-gradient-to-tr from-navy to-purple-900 opacity-50"></div>
+          <div class="relative z-10 flex flex-col">
+            <span class="text-[10px] text-brandBlue-bg font-bold tracking-widest uppercase mb-1">Level 2 Dashboard</span>
+            <h2 class="font-display font-bold text-xl leading-tight">My Playbook</h2>
+          </div>
+          <div class="relative z-10 flex gap-2">
+            <button onclick="exportL2PlaybookPDF()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              <i class="ti ti-download text-sm"></i>
+            </button>
+            <button onclick="navigateToL2('screen-l2-home')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              <i class="ti ti-home text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 9 Sections Nav Bar (Scrollable) -->
+        <div class="bg-white border-b border-surface-border flex-shrink-0 z-10">
+          <div class="overflow-x-auto no-scrollbar flex items-center px-2 py-2" id="l2-playbook-tabs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Playbook Content Area -->
+        <div class="flex-1 overflow-y-auto no-scrollbar p-5 pb-20 relative" id="l2-playbook-content">
+          <!-- Populated by JS -->
+        </div>
+        
+        <!-- Floating Red Zone Reset Button -->
+        <div class="absolute bottom-6 right-6 z-20">
+          <button onclick="startL2RedZone()" class="w-14 h-14 bg-red-600 text-white rounded-full shadow-lg hover:bg-red-700 transition-colors flex items-center justify-center">
+            <i class="ti ti-alert-triangle text-2xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN E1 — EMERGENCY RESET FLOW -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col h-full bg-slate-900 hidden relative text-white" id="screen-l2-emergency">
+        <div class="p-6 flex items-center justify-between border-b border-white/10">
+          <button onclick="navigateToL2('screen-l2-home')" class="text-white/70 hover:text-white"><i class="ti ti-x text-2xl"></i></button>
+          <span class="text-[10px] font-bold tracking-widest uppercase text-red-400">System Override</span>
+          <div class="w-6"></div> <!-- Spacer -->
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center items-center p-8 text-center" id="l2-emergency-content">
+          <!-- Step content injected here by JS -->
+          <div class="w-20 h-20 bg-red-500/20 rounded-full flex items-center justify-center mb-6">
+            <i class="ti ti-alert-triangle text-4xl text-red-500"></i>
+          </div>
+          <h2 class="font-display text-2xl font-bold mb-3">Red Zone Override</h2>
+          <p class="text-sm text-white/70 leading-relaxed mb-8">
+            You are experiencing severe processing lag due to objective posterior alpha depletion. We must halt ingestion and stabilize the network.
+          </p>
+          <button onclick="nextL2EmergencyStep()" class="w-full py-4 bg-red-600 font-bold rounded-xl hover:bg-red-500 transition-colors shadow-lg shadow-red-900/50">
+            Initiate Sequence
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- SCREEN G1 — SUPPLEMENT TRACKER -->
+      <!-- ================================================================ -->
+      <div class="screen flex-col p-5 h-full hidden bg-slate-50" id="screen-supplement-tracker">
+        <div class="flex items-center justify-between mb-4 flex-shrink-0">
+          <div class="flex items-center gap-3">
+            <button onclick="navigateToL2('screen-l2-home')" class="text-navy"><i class="ti ti-arrow-left text-xl"></i></button>
+            <h2 class="font-display text-xl font-bold text-navy">Supplement Tracker</h2>
+          </div>
+          <input type="date" id="tracker-date" class="p-2 border border-surface-border rounded-xl text-xs font-mono text-navy outline-none bg-white" onchange="renderSupplementTracker()">
+        </div>
+        
+        <!-- Banners for 30 and 90 day milestones -->
+        <div id="tracker-milestone-banner" class="mb-4 hidden"></div>
+
+        <p class="text-xs text-grayText-secondary mb-4 flex-shrink-0">Log your daily intake to align with your neurological targets.</p>
+        
+        <div class="flex-1 overflow-y-auto no-scrollbar space-y-6">
+          <!-- Daily Intake Checkboxes -->
+          <div class="bg-white border border-surface-border rounded-2xl p-5 shadow-sm space-y-4">
+            <h3 class="font-bold text-navy text-xs uppercase border-b border-slate-100 pb-2">Daily Intake Checklist</h3>
+            <div id="tracker-checklist-container" class="space-y-3">
+              <!-- Dynamically populated by JS -->
+            </div>
+            <button onclick="saveDailySupplements()" class="w-full py-3 bg-navy text-white text-xs font-bold rounded-xl hover:bg-navy-hover transition-colors shadow">
+              Save Daily Intake
+            </button>
+          </div>
+
+          <!-- Weekly Adherence Summary -->
+          <div class="bg-white border border-surface-border rounded-2xl p-5 shadow-sm">
+            <h3 class="font-bold text-navy text-xs uppercase border-b border-slate-100 pb-2 mb-3">Weekly Adherence Rate</h3>
+            <div id="tracker-weekly-container" class="space-y-3 font-sans">
+              <!-- Dynamically populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Processing Lag Modal -->
+    <div id="modal-processing-lag" class="absolute inset-0 z-50 flex items-center justify-center hidden p-4">
+      <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="hideProcessingLagModal()"></div>
+      <div class="bg-white rounded-2xl border border-surface-border shadow-2xl w-full max-w-sm overflow-hidden relative z-10 p-6">
+        <div class="flex justify-between items-start mb-4">
+          <h3 class="font-display font-bold text-lg text-navy">Processing Lag</h3>
+          <button onclick="hideProcessingLagModal()" class="text-grayText-secondary hover:text-navy"><i class="ti ti-x text-xl"></i></button>
+        </div>
+        <p class="text-xs text-navy leading-relaxed italic bg-brandBlue-bg p-4 rounded-xl mb-4 font-sans">
+          "What you are feeling is not low confidence. Your frontal cortex completed the read. Your integration system is finishing the synthesis. This is Processing Lag -- the system buffering, not failing. Trust the first read. The words will follow the decision."
+        </p>
+        <button onclick="window.open('https://mynoise.net/NoiseMachines/isochronicBrainwaveGenerator.php', '_blank')" class="w-full py-3 bg-navy text-white text-xs font-bold rounded-xl hover:bg-navy-hover transition-colors flex items-center justify-center gap-2 shadow">
+          <i class="ti ti-headphones"></i> Launch 10 Hz Isochronic Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Neurofeedback Session Logging Modal -->
+    <div id="modal-neurofeedback-log" class="absolute inset-0 z-50 flex items-center justify-center hidden p-4">
+      <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="hideNeurofeedbackLogModal()"></div>
+      <div class="bg-white rounded-2xl border border-surface-border shadow-2xl w-full max-w-sm overflow-hidden relative z-10 p-6">
+        <div class="flex justify-between items-start mb-4">
+          <h3 class="font-display font-bold text-lg text-navy">Log Neurofeedback Session</h3>
+          <button onclick="hideNeurofeedbackLogModal()" class="text-grayText-secondary hover:text-navy"><i class="ti ti-x text-xl"></i></button>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <label class="text-[10px] font-bold text-grayText-secondary uppercase">Session Date</label>
+            <input type="date" id="nf-log-date" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text font-mono">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-grayText-secondary uppercase">Clinician Name</label>
+            <input type="text" id="nf-log-clinician" placeholder="e.g. Dr. Vance" class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text">
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-grayText-secondary uppercase">Subjective Response (1-10)</label>
+            <div class="flex items-center gap-3 mt-1">
+              <input type="range" id="nf-log-rating" min="1" max="10" value="7" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-500" oninput="document.getElementById('nf-rating-val').textContent = this.value">
+              <span id="nf-rating-val" class="text-sm font-bold text-teal-700 w-6 text-right">7</span>
+            </div>
+            <span class="text-[9px] text-grayText-secondary">1 = Degraded / 10 = Exceptional Focus</span>
+          </div>
+          <div>
+            <label class="text-[10px] font-bold text-grayText-secondary uppercase">Session Notes (Private)</label>
+            <textarea id="nf-log-notes" rows="2" placeholder="Enter private notes..." class="w-full mt-1 p-3 border border-surface-border rounded-xl text-sm text-navy bg-white outline-none focus:border-brandBlue-text"></textarea>
+          </div>
+          <p class="text-[9px] text-grayText-secondary italic font-sans">All session notes are private. Never transmitted. Never visible to any third party.</p>
+          <button onclick="saveNeurofeedbackLog()" class="w-full py-3 bg-teal-600 text-white text-xs font-bold rounded-xl hover:bg-teal-500 transition-colors shadow">
+            Save Session Log
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/store_l2.js"></script>
+  <script src="js/screens_l2.js"></script>
+</body>
+</html>
